@@ -40,6 +40,9 @@ EOF
 
 if [ -f "${ROOTFS_DIR}/etc/sudoers.d/010_pi-nopasswd" ]; then
   sed -i "s/^pi /$FIRST_USER_NAME /" "${ROOTFS_DIR}/etc/sudoers.d/010_pi-nopasswd"
+else
+  install -m 440 files/010_pi-nopasswd "${ROOTFS_DIR}/etc/sudoers.d/"
+  sed -i "s/^pi /$FIRST_USER_NAME /" "${ROOTFS_DIR}/etc/sudoers.d/010_pi-nopasswd"
 fi
 
 on_chroot << EOF
